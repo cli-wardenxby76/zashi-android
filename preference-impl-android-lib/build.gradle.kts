@@ -16,7 +16,7 @@ android {
 
 dependencies {
     implementation(libs.androidx.security.crypto)
-    implementation(libs.kotlin)
+    implementation(libs.kotlin.stdlib)
     implementation(libs.kotlinx.coroutines.android)
     implementation(libs.kotlinx.coroutines.core)
     implementation(projects.preferenceApiLib)

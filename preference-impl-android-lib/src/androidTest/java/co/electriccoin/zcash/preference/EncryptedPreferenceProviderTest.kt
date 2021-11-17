@@ -81,6 +81,6 @@ class EncryptedPreferenceProviderTest {
 
     companion object {
         private val FILENAME = "encrypted_preference_test"
-        private suspend fun new() = EncryptedPreferenceProvider.new(ApplicationProvider.getApplicationContext(), FILENAME)
+        private suspend fun new() = AndroidPreferenceProvider.newEncrypted(ApplicationProvider.getApplicationContext(), FILENAME)
     }
 }

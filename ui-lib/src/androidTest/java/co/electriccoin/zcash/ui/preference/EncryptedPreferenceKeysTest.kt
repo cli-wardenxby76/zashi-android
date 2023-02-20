@@ -1,24 +1,24 @@
 package co.electriccoin.zcash.ui.preference
 
 import androidx.test.filters.SmallTest
-import org.hamcrest.CoreMatchers.equalTo
-import org.hamcrest.MatcherAssert.assertThat
+import co.electriccoin.zcash.preference.model.entry.PreferenceDefault
 import org.junit.Test
 import kotlin.reflect.full.memberProperties
+import kotlin.test.assertFalse
 
 class EncryptedPreferenceKeysTest {
     // This test is primary to prevent copy-paste errors in preference keys
     @SmallTest
     @Test
-    fun key_values_unique() {
+    fun unique_keys() {
         val fieldValueSet = mutableSetOf<String>()
 
         EncryptedPreferenceKeys::class.memberProperties
             .map { it.getter.call(EncryptedPreferenceKeys) }
-            .map { it as PersistableWalletPreferenceDefault }
+            .map { it as PreferenceDefault<*> }
             .map { it.key }
             .forEach {
-                assertThat("Duplicate key $it", fieldValueSet.contains(it.key), equalTo(false))
+                assertFalse(fieldValueSet.contains(it.key), "Duplicate key $it")
 
                 fieldValueSet.add(it.key)
             }

@@ -1,5 +1,3 @@
-@file:Suppress("TooManyFunctions")
-
 package co.electriccoin.zcash.ui.screen.newwalletrecovery.view
 
 import androidx.compose.foundation.ExperimentalFoundationApi
@@ -32,6 +30,7 @@ import cash.z.ecc.sdk.fixture.PersistableWalletFixture
 import co.electriccoin.zcash.ui.R
 import co.electriccoin.zcash.ui.common.SecureScreen
 import co.electriccoin.zcash.ui.common.shouldSecureScreen
+import co.electriccoin.zcash.ui.common.test.CommonTag.WALLET_BIRTHDAY
 import co.electriccoin.zcash.ui.design.MINIMAL_WEIGHT
 import co.electriccoin.zcash.ui.design.component.BodySmall
 import co.electriccoin.zcash.ui.design.component.ChipGrid
@@ -41,7 +40,6 @@ import co.electriccoin.zcash.ui.design.component.Reference
 import co.electriccoin.zcash.ui.design.component.SmallTopAppBar
 import co.electriccoin.zcash.ui.design.component.TopScreenLogoTitle
 import co.electriccoin.zcash.ui.design.theme.ZcashTheme
-import co.electriccoin.zcash.ui.screen.newwalletrecovery.view.NewWalletRecoveryTag.WALLET_BIRTHDAY
 import kotlinx.collections.immutable.toPersistentList
 
 @Preview(name = "NewWalletRecovery", device = Devices.PIXEL_4)
@@ -115,7 +113,7 @@ private fun NewWalletRecoveryCopyToBufferMenuItem(
     onCopyToClipboard: () -> Unit,
 ) {
     Reference(
-        text = stringResource(id = R.string.new_wallet_copy),
+        text = stringResource(id = R.string.new_wallet_recovery_copy),
         onClick = onCopyToClipboard,
         textAlign = TextAlign.Center,
         modifier = modifier.then(
@@ -224,7 +222,6 @@ private fun NewWalletRecoverySeedPhrase(
     }
 }
 
-@Suppress("LongParameterList")
 @Composable
 private fun NewWalletRecoveryBottomNav(
     onComplete: () -> Unit,

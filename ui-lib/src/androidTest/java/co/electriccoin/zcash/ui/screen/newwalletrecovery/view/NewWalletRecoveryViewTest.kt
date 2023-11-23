@@ -9,6 +9,7 @@ import androidx.compose.ui.test.performScrollTo
 import androidx.test.filters.MediumTest
 import co.electriccoin.zcash.test.UiTestPrerequisites
 import co.electriccoin.zcash.ui.R
+import co.electriccoin.zcash.ui.common.test.CommonTag.WALLET_BIRTHDAY
 import co.electriccoin.zcash.ui.design.component.CommonTag
 import co.electriccoin.zcash.ui.test.getStringResource
 import org.junit.Rule
@@ -34,7 +35,7 @@ class NewWalletRecoveryViewTest : UiTestPrerequisites() {
         assertEquals(0, testSetup.getOnBirthdayCopyCount())
         assertEquals(0, testSetup.getOnCompleteCount())
 
-        composeTestRule.onNodeWithText(getStringResource(R.string.new_wallet_copy)).also {
+        composeTestRule.onNodeWithText(getStringResource(R.string.new_wallet_recovery_copy)).also {
             it.assertExists()
         }
 
@@ -57,7 +58,7 @@ class NewWalletRecoveryViewTest : UiTestPrerequisites() {
             it.assertExists()
         }
 
-        composeTestRule.onNodeWithTag(NewWalletRecoveryTag.WALLET_BIRTHDAY).also {
+        composeTestRule.onNodeWithTag(WALLET_BIRTHDAY).also {
             it.performScrollTo()
             it.assertExists()
         }
@@ -80,7 +81,7 @@ class NewWalletRecoveryViewTest : UiTestPrerequisites() {
 
         assertEquals(0, testSetup.getOnSeedCopyCount())
 
-        composeTestRule.onNodeWithText(getStringResource(R.string.new_wallet_copy)).also { menuButton ->
+        composeTestRule.onNodeWithText(getStringResource(R.string.new_wallet_recovery_copy)).also { menuButton ->
             menuButton.performClick()
         }
 
@@ -109,7 +110,7 @@ class NewWalletRecoveryViewTest : UiTestPrerequisites() {
 
         assertEquals(0, testSetup.getOnBirthdayCopyCount())
 
-        composeTestRule.onNodeWithTag(NewWalletRecoveryTag.WALLET_BIRTHDAY).also {
+        composeTestRule.onNodeWithTag(WALLET_BIRTHDAY).also {
             it.performScrollTo()
             it.performClick()
         }

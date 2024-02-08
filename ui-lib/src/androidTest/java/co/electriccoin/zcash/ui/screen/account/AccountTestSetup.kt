@@ -10,7 +10,6 @@ import java.util.concurrent.atomic.AtomicInteger
 class AccountTestSetup(
     private val composeTestRule: ComposeContentTestRule,
     private val walletSnapshot: WalletSnapshot,
-    private val isShowFiatConversion: Boolean
 ) {
     private val onSettingsCount = AtomicInteger(0)
     private val onReceiveCount = AtomicInteger(0)
@@ -46,10 +45,8 @@ class AccountTestSetup(
     @Suppress("TestFunctionName")
     fun DefaultContent() {
         Account(
-            walletSnapshot,
-            isUpdateAvailable = false,
-            isKeepScreenOnDuringSync = false,
-            isFiatConversionEnabled = isShowFiatConversion,
+            walletSnapshot = walletSnapshot,
+            isKeepScreenOnWhileSyncing = false,
             goSettings = {
                 onSettingsCount.incrementAndGet()
             },

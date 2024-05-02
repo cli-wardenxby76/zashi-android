@@ -167,7 +167,7 @@ fun SecurityWarningContentText(versionInfo: VersionInfo) {
                     }
                     append(textPart2)
                 },
-            style = ZcashTheme.extendedTypography.securityWarningFootnote,
+            style = ZcashTheme.extendedTypography.footnote,
             modifier = Modifier.fillMaxWidth()
         )
     }

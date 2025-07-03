@@ -5,13 +5,16 @@ import androidx.compose.runtime.getValue
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import kotlinx.serialization.Serializable
 import org.koin.androidx.compose.koinViewModel
+import org.koin.core.parameter.parametersOf
 
 @Composable
-fun SwapAssetPickerScreen() {
-    val vm = koinViewModel<SwapAssetPickerVM>()
+fun SwapAssetPickerScreen(args: SwapAssetPickerArgs) {
+    val vm = koinViewModel<SwapAssetPickerVM> { parametersOf(args) }
     val state by vm.state.collectAsStateWithLifecycle()
     SwapAssetPickerView(state)
 }
 
 @Serializable
-object SwapAssetPickerArgs
+data class SwapAssetPickerArgs(
+    val chainTicker: String?
+)

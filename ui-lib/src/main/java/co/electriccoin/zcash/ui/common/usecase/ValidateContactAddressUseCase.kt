@@ -13,27 +13,27 @@ class ValidateContactAddressUseCase(
     suspend operator fun invoke(
         address: String,
         exclude: AddressBookContact? = null
-    ): Result {
+    ): ContactAddressValidationResult {
         val result = walletRepository.getSynchronizer().validateAddress(address)
         return when {
-            result.isNotValid -> Result.Invalid
+            result.isNotValid -> ContactAddressValidationResult.Invalid
             addressBookRepository.addressBook
                 .filterNotNull()
                 .first()
                 .contacts
                 .filter {
                     if (exclude == null) true else it != exclude
-                }.any { it.address == address.trim() } -> Result.NotUnique
+                }.any { it.address == address.trim() } -> ContactAddressValidationResult.NotUnique
 
-            else -> Result.Valid
+            else -> ContactAddressValidationResult.Valid
         }
     }
+}
 
-    sealed interface Result {
-        data object Valid : Result
+sealed interface ContactAddressValidationResult {
+    data object Valid : ContactAddressValidationResult
 
-        data object Invalid : Result
+    data object Invalid : ContactAddressValidationResult
 
-        data object NotUnique : Result
-    }
+    data object NotUnique : ContactAddressValidationResult
 }

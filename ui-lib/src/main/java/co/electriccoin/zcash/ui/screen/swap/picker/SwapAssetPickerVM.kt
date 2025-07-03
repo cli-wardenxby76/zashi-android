@@ -26,6 +26,7 @@ import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.flow.update
 
 class SwapAssetPickerVM(
+    args: SwapAssetPickerArgs,
     getSwapAssets: GetSwapAssetsUseCase,
     private val selectSwapAsset: SelectSwapAssetUseCase,
     private val navigationRouter: NavigationRouter,
@@ -46,7 +47,11 @@ class SwapAssetPickerVM(
 
     private val filteredSwapAssets =
         combine(getSwapAssets.observe(), searchText) { assets, text ->
-            filterSwapAssets(assets, text)
+            filterSwapAssets(
+                assets = assets,
+                text = text,
+                chainTicker = args.chainTicker
+            )
         }.flowOn(Dispatchers.Default)
             .stateIn(
                 scope = viewModelScope,
@@ -54,7 +59,8 @@ class SwapAssetPickerVM(
                 initialValue =
                     filterSwapAssets(
                         assets = getSwapAssets.observe().value,
-                        text = searchText.value
+                        text = searchText.value,
+                        chainTicker = args.chainTicker
                     )
             )
 
@@ -75,8 +81,8 @@ class SwapAssetPickerVM(
                         SwapAssetPickerDataState.Success(
                             assets.data.map {
                                 ListItemState(
-                                    icon = it.tokenIcon,
-                                    badge = it.chainIcon,
+                                    bigIcon = it.tokenIcon,
+                                    smallIcon = it.chainIcon,
                                     title = stringRes(it.tokenTicker),
                                     subtitle = it.chainName,
                                     onClick = { onSwapAssetClick(it) },
@@ -98,7 +104,8 @@ class SwapAssetPickerVM(
                         )
                 },
             onBack = ::onBack,
-            search = search
+            search = search,
+            title = stringRes("Select Token")
         )
 
     private fun createTextFieldState(it: String): TextFieldState =

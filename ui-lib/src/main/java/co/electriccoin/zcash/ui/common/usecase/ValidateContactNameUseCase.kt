@@ -12,25 +12,25 @@ class ValidateContactNameUseCase(
         name: String,
         exclude: AddressBookContact? = null
     ) = when {
-        name.length > CONTACT_NAME_MAX_LENGTH -> Result.TooLong
+        name.length > CONTACT_NAME_MAX_LENGTH -> ValidateContactNameResult.TooLong
         addressBookRepository.addressBook
             .filterNotNull()
             .first()
             .contacts
             .filter {
                 if (exclude == null) true else it != exclude
-            }.any { it.name == name.trim() } -> Result.NotUnique
+            }.any { it.name == name.trim() } -> ValidateContactNameResult.NotUnique
 
-        else -> Result.Valid
-    }
-
-    sealed interface Result {
-        data object Valid : Result
-
-        data object TooLong : Result
-
-        data object NotUnique : Result
+        else -> ValidateContactNameResult.Valid
     }
 }
 
-private const val CONTACT_NAME_MAX_LENGTH = 32
+sealed interface ValidateContactNameResult {
+    data object Valid : ValidateContactNameResult
+
+    data object TooLong : ValidateContactNameResult
+
+    data object NotUnique : ValidateContactNameResult
+}
+
+internal const val CONTACT_NAME_MAX_LENGTH = 32

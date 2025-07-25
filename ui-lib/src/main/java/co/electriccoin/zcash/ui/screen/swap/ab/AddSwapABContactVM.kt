@@ -10,15 +10,13 @@ import co.electriccoin.zcash.ui.common.usecase.GetSwapAssetBlockchainUseCase
 import co.electriccoin.zcash.ui.common.usecase.NavigateToSelectSwapBlockchainUseCase
 import co.electriccoin.zcash.ui.common.usecase.SaveABContactUseCase
 import co.electriccoin.zcash.ui.common.usecase.ValidateContactNameResult
-import co.electriccoin.zcash.ui.common.usecase.ValidateABSwapContactAddressUseCase
-import co.electriccoin.zcash.ui.common.usecase.ValidateABSwapContactNameUseCase
+import co.electriccoin.zcash.ui.common.usecase.ValidateGenericABContactNameUseCase
+import co.electriccoin.zcash.ui.common.usecase.ValidateSwapABContactAddressUseCase
 import co.electriccoin.zcash.ui.design.component.ButtonState
-import co.electriccoin.zcash.ui.design.component.IconButtonState
 import co.electriccoin.zcash.ui.design.component.PickerState
 import co.electriccoin.zcash.ui.design.component.TextFieldState
 import co.electriccoin.zcash.ui.design.util.stringRes
 import co.electriccoin.zcash.ui.screen.contact.ABContactState
-import co.electriccoin.zcash.ui.screen.swap.info.SwapInfoArgs
 import kotlinx.coroutines.ExperimentalCoroutinesApi
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.SharingStarted
@@ -33,8 +31,8 @@ import kotlinx.coroutines.launch
 class AddSwapABContactVM(
     args: AddSwapABContactArgs,
     getSwapAssetBlockchain: GetSwapAssetBlockchainUseCase,
-    private val validateABSwapContactAddress: ValidateABSwapContactAddressUseCase,
-    private val validateABSwapContactName: ValidateABSwapContactNameUseCase,
+    private val validateABSwapContactAddress: ValidateSwapABContactAddressUseCase,
+    private val validateGenericABContactName: ValidateGenericABContactNameUseCase,
     private val saveABContact: SaveABContactUseCase,
     private val navigationRouter: NavigationRouter,
     private val navigateToSelectSwapBlockchain: NavigateToSelectSwapBlockchainUseCase
@@ -42,6 +40,7 @@ class AddSwapABContactVM(
     private val contactAddress = MutableStateFlow(args.address.orEmpty())
     private val contactName = MutableStateFlow("")
     private val selectedBlockchain = MutableStateFlow(getSwapAssetBlockchain(args.chain))
+    private val isSavingContact = MutableStateFlow(false)
 
     private val blockChainPickerState = selectedBlockchain
         .map {
@@ -80,7 +79,7 @@ class AddSwapABContactVM(
             TextFieldState(
                 value = stringRes(address),
                 error = contactAddressError,
-                onValueChange = { newValue -> contactAddress.update { newValue.trim() } }
+                onValueChange = ::onAddressChange
             )
         }
 
@@ -91,7 +90,7 @@ class AddSwapABContactVM(
                 if (name.isEmpty()) {
                     null
                 } else {
-                    when (validateABSwapContactName(name)) {
+                    when (validateGenericABContactName(name)) {
                         ValidateContactNameResult.TooLong ->
                             stringRes(R.string.contact_name_error_too_long)
 
@@ -118,8 +117,6 @@ class AddSwapABContactVM(
                 }
             )
         }
-
-    private val isSavingContact = MutableStateFlow(false)
 
     private val saveButtonState =
         combine(
@@ -157,7 +154,7 @@ class AddSwapABContactVM(
                 positiveButton = saveButton,
                 onBack = ::onBack,
                 chain = picker,
-                info = IconButtonState(R.drawable.ic_help, onClick = ::onInfoClick)
+                info = null
             )
         }.stateIn(
             scope = viewModelScope,
@@ -175,6 +172,8 @@ class AddSwapABContactVM(
 
     private fun onBack() = navigationRouter.back()
 
+    private fun onAddressChange(newValue: String) = contactAddress.update { newValue.trim() }
+
     private fun onSaveButtonClick() =
         viewModelScope.launch {
             if (isSavingContact.value) return@launch
@@ -186,6 +185,4 @@ class AddSwapABContactVM(
             )
             isSavingContact.update { false }
         }
-
-    private fun onInfoClick() = navigationRouter.forward(SwapInfoArgs)
 }

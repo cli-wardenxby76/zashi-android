@@ -7,6 +7,7 @@ import cash.z.ecc.sdk.ANDROID_STATE_FLOW_TIMEOUT
 import co.electriccoin.zcash.ui.NavigationRouter
 import co.electriccoin.zcash.ui.R
 import co.electriccoin.zcash.ui.common.model.SwapAsset
+import co.electriccoin.zcash.ui.common.model.SwapMode
 import co.electriccoin.zcash.ui.common.model.WalletAccount
 import co.electriccoin.zcash.ui.common.repository.EnhancedABContact
 import co.electriccoin.zcash.ui.common.repository.SwapAssetsData
@@ -85,7 +86,7 @@ internal class SwapVM(
                         subtitle = stringRes(R.string.swap_cancel_subtitle),
                         negativeButton =
                             ButtonState(
-                                text = stringRes(R.string.swap_cancel_negative),
+                                text = stringRes("Cancel payment"),
                                 onClick = ::onCancelSwapClick
                             ),
                         positiveButton =
@@ -117,8 +118,7 @@ internal class SwapVM(
             isRequestingQuote,
             selectedContact,
             getSelectedWalletAccount.observe().filterNotNull()
-        ) {
-            address,
+        ) { address,
             amount,
             asset,
             slippage,
@@ -204,7 +204,12 @@ internal class SwapVM(
         }
 
     private fun onSlippageClick(fiatAmount: BigDecimal?) =
-        navigationRouter.forward(SwapSlippageArgs(fiatAmount = fiatAmount?.toPlainString()))
+        navigationRouter.forward(
+            SwapSlippageArgs(
+                fiatAmount = fiatAmount?.toPlainString(),
+                mode = SwapMode.EXACT_INPUT
+            )
+        )
 
     private fun onBack() =
         viewModelScope.launch {
@@ -212,7 +217,7 @@ internal class SwapVM(
                 isCancelStateVisible.update { true }
             } else if (isCancelStateVisible.value) {
                 isCancelStateVisible.update { false }
-                navigateToSwapQuoteIfAvailable { hideCancelBottomSheet() }
+                navigateToSwapQuoteIfAvailable(SwapMode.EXACT_INPUT) { hideCancelBottomSheet() }
             } else {
                 if (isCancelStateVisible.value) {
                     hideCancelBottomSheet()
@@ -232,7 +237,7 @@ internal class SwapVM(
     private fun onDismissCancelClick() =
         viewModelScope.launch {
             isCancelStateVisible.update { false }
-            navigateToSwapQuoteIfAvailable { hideCancelBottomSheet() }
+            navigateToSwapQuoteIfAvailable(SwapMode.EXACT_INPUT) { hideCancelBottomSheet() }
         }
 
     @Suppress("MagicNumber")
@@ -269,6 +274,7 @@ internal class SwapVM(
             requestSwapQuote(
                 amount = amount,
                 address = address,
+                mode = SwapMode.EXACT_INPUT,
                 canNavigateToSwapQuote = { !isCancelStateVisible.value }
             )
             isRequestingQuote.update { false }
@@ -288,25 +294,6 @@ internal class SwapVM(
 }
 
 internal enum class CurrencyType { TOKEN, FIAT }
-
-internal interface SwapVMMapper {
-    fun createState(
-        internalState: InternalState,
-        onBack: () -> Unit,
-        onSwapInfoClick: () -> Unit,
-        onSwapAssetPickerClick: () -> Unit,
-        onSwapCurrencyTypeClick: (BigDecimal?) -> Unit,
-        onSlippageClick: (BigDecimal?) -> Unit,
-        onRequestSwapQuoteClick: (BigDecimal, String) -> Unit,
-        onTryAgainClick: () -> Unit,
-        onAddressChange: (String) -> Unit,
-        onTextFieldChange: (NumberTextFieldInnerState) -> Unit,
-        onQrCodeScannerClick: () -> Unit,
-        onAddressBookClick: () -> Unit,
-        onDeleteSelectedContactClick: () -> Unit,
-        onBalanceButtonClick: () -> Unit
-    ): SwapState
-}
 
 internal interface InternalState {
     val account: WalletAccount

@@ -9,7 +9,7 @@ import kotlinx.coroutines.flow.map
 import kotlin.time.Duration.Companion.seconds
 
 class IsABContactHintVisibleUseCase(
-    private val addressBookRepository: AddressBookRepository
+    private val addressBookRepository: AddressBookRepository,
 ) {
     fun observe(
         selectedContact: EnhancedABContact?,

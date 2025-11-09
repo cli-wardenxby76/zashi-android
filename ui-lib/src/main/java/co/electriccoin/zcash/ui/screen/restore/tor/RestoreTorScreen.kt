@@ -15,4 +15,7 @@ fun RestoreTorScreen(args: RestoreTorArgs) {
 }
 
 @Serializable
-data class RestoreTorArgs(val seed: String, val blockHeight: Long)
+data class RestoreTorArgs(
+    val seed: String,
+    val blockHeight: Long
+)

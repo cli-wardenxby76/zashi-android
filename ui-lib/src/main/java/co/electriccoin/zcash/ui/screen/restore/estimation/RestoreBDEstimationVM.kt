@@ -23,6 +23,9 @@ class RestoreBDEstimationVM(
 
     private fun createState() =
         RestoreBDEstimationState(
+            title = stringRes(R.string.restore_title),
+            subtitle = stringRes(R.string.restore_bd_estimation_subtitle),
+            message = stringRes(R.string.restore_bd_estimation_message),
             dialogButton =
                 IconButtonState(
                     icon = R.drawable.ic_help,

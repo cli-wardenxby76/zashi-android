@@ -45,6 +45,10 @@ class RestoreBDDateVM(
 
     private fun createState(selection: YearMonth) =
         RestoreBDDateState(
+            title = stringRes(R.string.restore_title),
+            subtitle = stringRes(R.string.restore_bd_date_subtitle),
+            message = stringRes(R.string.restore_bd_date_message),
+            note = stringRes(R.string.restore_bd_date_note),
             next = ButtonState(stringRes(R.string.restore_bd_height_btn), onClick = ::onEstimateClick),
             dialogButton =
                 IconButtonState(
